@@ -1,0 +1,155 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magendoo. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- ========================================
+         Interface Preferences (Service Contracts)
+         ======================================== -->
+
+    <!-- Configuration Interface -->
+    <preference for="Magendoo\AbandonedCart\Api\ConfigInterface"
+                type="Magendoo\AbandonedCart\Model\Config"/>
+
+    <!-- Data Transfer Object (DTO) Interfaces -->
+    <preference for="Magendoo\AbandonedCart\Api\Data\AbandonedCartInterface"
+                type="Magendoo\AbandonedCart\Model\Data\AbandonedCart"/>
+
+    <preference for="Magendoo\AbandonedCart\Api\Data\CartItemInterface"
+                type="Magendoo\AbandonedCart\Model\Data\CartItem"/>
+
+    <preference for="Magendoo\AbandonedCart\Api\Data\ProductOptionInterface"
+                type="Magendoo\AbandonedCart\Model\Data\ProductOption"/>
+
+    <preference for="Magendoo\AbandonedCart\Api\Data\CustomerActivityInterface"
+                type="Magendoo\AbandonedCart\Model\Data\CustomerActivity"/>
+
+    <preference for="Magendoo\AbandonedCart\Api\Data\OptInStatusInterface"
+                type="Magendoo\AbandonedCart\Model\Data\OptInStatus"/>
+
+    <!-- Search Results Interface -->
+    <preference for="Magendoo\AbandonedCart\Api\Data\AbandonedCartSearchResultsInterface"
+                type="Magendoo\AbandonedCart\Model\AbandonedCartSearchResults"/>
+
+    <!-- Repository Interface -->
+    <preference for="Magendoo\AbandonedCart\Api\AbandonedCartRepositoryInterface"
+                type="Magendoo\AbandonedCart\Model\AbandonedCartRepository"/>
+
+    <!-- ========================================
+         Virtual Types
+         ======================================== -->
+
+    <!-- Custom Logger for Abandoned Cart Module -->
+    <virtualType name="AbandonedCartLogger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">abandonedCart</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">Magento\Framework\Logger\Handler\System</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- ========================================
+         Constructor Argument Injection
+         ======================================== -->
+
+    <!-- QuoteToAbandonedCart Converter -->
+    <type name="Magendoo\AbandonedCart\Model\Converter\QuoteToAbandonedCart">
+        <arguments>
+            <argument name="abandonedCartFactory" xsi:type="object">Magendoo\AbandonedCart\Api\Data\AbandonedCartInterfaceFactory</argument>
+            <argument name="itemConverter" xsi:type="object">Magendoo\AbandonedCart\Model\Converter\QuoteItemConverter</argument>
+            <argument name="timezone" xsi:type="object">Magento\Framework\Stdlib\DateTime\TimezoneInterface</argument>
+            <argument name="logger" xsi:type="object">AbandonedCartLogger</argument>
+        </arguments>
+    </type>
+
+    <!-- QuoteItemConverter -->
+    <type name="Magendoo\AbandonedCart\Model\Converter\QuoteItemConverter">
+        <arguments>
+            <argument name="cartItemFactory" xsi:type="object">Magendoo\AbandonedCart\Api\Data\CartItemInterfaceFactory</argument>
+            <argument name="optionConverter" xsi:type="object">Magendoo\AbandonedCart\Model\Converter\ProductOptionConverter</argument>
+            <argument name="logger" xsi:type="object">AbandonedCartLogger</argument>
+        </arguments>
+    </type>
+
+    <!-- ProductOptionConverter -->
+    <type name="Magendoo\AbandonedCart\Model\Converter\ProductOptionConverter">
+        <arguments>
+            <argument name="optionFactory" xsi:type="object">Magendoo\AbandonedCart\Api\Data\ProductOptionInterfaceFactory</argument>
+            <argument name="logger" xsi:type="object">AbandonedCartLogger</argument>
+        </arguments>
+    </type>
+
+    <!-- AbandonedCartService -->
+    <type name="Magendoo\AbandonedCart\Service\AbandonedCartService">
+        <arguments>
+            <argument name="logger" xsi:type="object">AbandonedCartLogger</argument>
+        </arguments>
+    </type>
+
+    <!-- AbandonedCartRepository -->
+    <type name="Magendoo\AbandonedCart\Model\AbandonedCartRepository">
+        <arguments>
+            <argument name="logger" xsi:type="object">AbandonedCartLogger</argument>
+        </arguments>
+    </type>
+
+    <!-- InvalidateCacheObserver -->
+    <type name="Magendoo\AbandonedCart\Observer\InvalidateCacheObserver">
+        <arguments>
+            <argument name="logger" xsi:type="object">AbandonedCartLogger</argument>
+        </arguments>
+    </type>
+
+    <!-- InvalidateOptInCacheObserver -->
+    <type name="Magendoo\AbandonedCart\Observer\InvalidateOptInCacheObserver">
+        <arguments>
+            <argument name="logger" xsi:type="object">AbandonedCartLogger</argument>
+        </arguments>
+    </type>
+
+    <!-- InvalidateActivityCacheObserver -->
+    <type name="Magendoo\AbandonedCart\Observer\InvalidateActivityCacheObserver">
+        <arguments>
+            <argument name="logger" xsi:type="object">AbandonedCartLogger</argument>
+        </arguments>
+    </type>
+
+    <!-- ========================================
+         Console Commands
+         ======================================== -->
+
+    <!-- Register Console Commands -->
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="abandonedCartSetupTestData" xsi:type="object">
+                    Magendoo\AbandonedCart\Console\Command\SetupTestDataCommand
+                </item>
+                <item name="abandonedCartCleanTestData" xsi:type="object">
+                    Magendoo\AbandonedCart\Console\Command\CleanTestDataCommand
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- SetupTestDataCommand -->
+    <type name="Magendoo\AbandonedCart\Console\Command\SetupTestDataCommand">
+        <arguments>
+            <argument name="testDataGenerator" xsi:type="object">Magendoo\AbandonedCart\Test\Setup\TestDataGenerator</argument>
+        </arguments>
+    </type>
+
+    <!-- CleanTestDataCommand -->
+    <type name="Magendoo\AbandonedCart\Console\Command\CleanTestDataCommand">
+        <arguments>
+            <argument name="testDataGenerator" xsi:type="object">Magendoo\AbandonedCart\Test\Setup\TestDataGenerator</argument>
+        </arguments>
+    </type>
+
+</config>

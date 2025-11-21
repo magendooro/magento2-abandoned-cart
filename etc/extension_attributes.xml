@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magendoo. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Api/etc/extension_attributes.xsd">
+
+    <!-- ========================================
+         Extension Attributes for AbandonedCartInterface
+         ======================================== -->
+
+    <extension_attributes for="Magendoo\AbandonedCart\Api\Data\AbandonedCartInterface">
+        <!--
+            Extension attributes allow third-party modules to extend
+            AbandonedCartInterface without modifying core code.
+
+            Example usage:
+            <attribute code="custom_field" type="string"/>
+            <attribute code="custom_metadata" type="Vendor\Module\Api\Data\MetadataInterface"/>
+            <attribute code="tags" type="string[]"/>
+
+            To access extension attributes in code:
+            $extensionAttributes = $abandonedCart->getExtensionAttributes();
+            $customField = $extensionAttributes->getCustomField();
+
+            To set extension attributes:
+            $extensionAttributes = $abandonedCart->getExtensionAttributes() ?: $extensionFactory->create();
+            $extensionAttributes->setCustomField('value');
+            $abandonedCart->setExtensionAttributes($extensionAttributes);
+        -->
+    </extension_attributes>
+
+    <!-- ========================================
+         Extension Attributes for CartItemInterface
+         ======================================== -->
+
+    <extension_attributes for="Magendoo\AbandonedCart\Api\Data\CartItemInterface">
+        <!--
+            Extension attributes for CartItem allow third-party modules
+            to add additional data to cart items without modification.
+
+            Example usage:
+            <attribute code="product_image_url" type="string"/>
+            <attribute code="product_url" type="string"/>
+            <attribute code="stock_status" type="string"/>
+            <attribute code="custom_data" type="Vendor\Module\Api\Data\CustomDataInterface"/>
+
+            To access extension attributes in code:
+            $extensionAttributes = $cartItem->getExtensionAttributes();
+            $imageUrl = $extensionAttributes->getProductImageUrl();
+
+            To set extension attributes:
+            $extensionAttributes = $cartItem->getExtensionAttributes() ?: $extensionFactory->create();
+            $extensionAttributes->setProductImageUrl('https://example.com/image.jpg');
+            $cartItem->setExtensionAttributes($extensionAttributes);
+
+            Common use cases:
+            - Add product images for email marketing
+            - Include product URLs for direct linking
+            - Add inventory/stock information
+            - Include category data or tags
+            - Add custom promotional data
+        -->
+    </extension_attributes>
+
+</config>

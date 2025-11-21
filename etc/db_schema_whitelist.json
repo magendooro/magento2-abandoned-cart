@@ -1,0 +1,11 @@
+{
+    "quote": {
+        "index": {
+            "QUOTE_IS_ACTIVE_ITEMS_COUNT_CUSTOMER_ID_CREATED_AT_STORE_ID": true,
+            "QUOTE_CUSTOMER_EMAIL_IS_ACTIVE": true,
+            "QUOTE_CREATED_AT_STORE_ID_IS_ACTIVE": true,
+            "QUOTE_UPDATED_AT_IS_ACTIVE_ITEMS_COUNT": true,
+            "QUOTE_CUSTOMER_ID_IS_ACTIVE_ITEMS_COUNT": true
+        }
+    }
+}

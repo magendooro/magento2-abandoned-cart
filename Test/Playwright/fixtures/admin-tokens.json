@@ -1,0 +1,21 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "admin123",
+    "token": null,
+    "generated_at": null,
+    "expires_at": null
+  },
+  "integration": {
+    "name": "Abandoned Cart Test Integration",
+    "endpoint": "/rest/V1/abandoned-carts",
+    "consumer_key": null,
+    "consumer_secret": null,
+    "access_token": null,
+    "access_token_secret": null
+  },
+  "acl_resources": [
+    "Magendoo_AbandonedCart::view",
+    "Magendoo_AbandonedCart::config"
+  ]
+}

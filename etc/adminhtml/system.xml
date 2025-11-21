@@ -1,0 +1,251 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magendoo. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="abandoned_cart" translate="label" type="text" sortOrder="310"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Abandoned Cart API</label>
+            <tab>sales</tab>
+            <resource>Magendoo_AbandonedCart::config</resource>
+
+            <!-- API Settings Group -->
+            <group id="api" translate="label comment" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>API Settings</label>
+                <comment><![CDATA[Configure REST and GraphQL API endpoints for abandoned cart data retrieval.]]></comment>
+
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable API</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Master switch to enable/disable all abandoned cart API endpoints (REST and GraphQL).]]></comment>
+                </field>
+
+                <field id="enable_rest" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable REST API</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Enable RESTful endpoints (/V1/abandoned-carts).]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="enable_graphql" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable GraphQL API</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Enable GraphQL queries (abandonedCarts, abandonedCart).]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="default_page_size" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Default Page Size</label>
+                    <comment><![CDATA[Default number of items per page if not specified in API request.]]></comment>
+                    <validate>validate-digits validate-digits-range digits-range-1-100</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="max_page_size" translate="label comment" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Maximum Page Size</label>
+                    <comment><![CDATA[Maximum allowed page size to prevent performance issues.]]></comment>
+                    <validate>validate-digits validate-digits-range digits-range-1-1000</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+
+            <!-- Abandonment Criteria Group -->
+            <group id="criteria" translate="label comment" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Abandonment Criteria</label>
+                <comment><![CDATA[Define when a shopping cart is considered abandoned.]]></comment>
+
+                <field id="threshold_hours" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Threshold Hours</label>
+                    <comment><![CDATA[Number of hours before a cart is considered abandoned (minimum age).]]></comment>
+                    <validate>validate-digits validate-digits-range digits-range-0-8760</validate>
+                </field>
+
+                <field id="max_cart_age_days" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Maximum Cart Age (Days)</label>
+                    <comment><![CDATA[Exclude carts older than this many days (0 = no limit).]]></comment>
+                    <validate>validate-digits validate-zero-or-greater</validate>
+                </field>
+
+                <field id="include_guest_carts" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Include Guest Carts</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Include carts from guest (non-registered) customers. Guest carts require email in quote.]]></comment>
+                </field>
+
+                <field id="min_cart_value" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Minimum Cart Value</label>
+                    <comment><![CDATA[Minimum grand total to include cart in results (0 = no minimum).]]></comment>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                </field>
+            </group>
+
+            <!-- Performance & Caching Group -->
+            <group id="performance" translate="label comment" type="text" sortOrder="30"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Performance &amp; Caching</label>
+                <comment><![CDATA[Configure caching and performance optimization settings.]]></comment>
+
+                <field id="cache_enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Enable Caching</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Cache API responses to improve performance. Disable only for debugging.]]></comment>
+                </field>
+
+                <field id="cache_lifetime" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Cache Lifetime (seconds)</label>
+                    <comment><![CDATA[How long to cache abandoned cart list responses (default: 3600 = 1 hour).]]></comment>
+                    <validate>validate-digits validate-zero-or-greater</validate>
+                    <depends>
+                        <field id="cache_enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="metadata_cache_lifetime" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Metadata Cache Lifetime (seconds)</label>
+                    <comment><![CDATA[How long to cache metadata/statistics (default: 7200 = 2 hours).]]></comment>
+                    <validate>validate-digits validate-zero-or-greater</validate>
+                    <depends>
+                        <field id="cache_enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="batch_load_enabled" translate="label comment" type="select" sortOrder="40"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Enable Batch Loading</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Batch load customer activity and opt-in data to prevent N+1 query issues.]]></comment>
+                </field>
+
+                <field id="batch_size" translate="label comment" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Batch Size</label>
+                    <comment><![CDATA[Number of records to load per batch query.]]></comment>
+                    <validate>validate-digits validate-digits-range digits-range-10-1000</validate>
+                    <depends>
+                        <field id="batch_load_enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+
+            <!-- Privacy & Compliance Group -->
+            <group id="privacy" translate="label comment" type="text" sortOrder="40"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Privacy &amp; Compliance</label>
+                <comment><![CDATA[Configure data privacy and compliance settings (GDPR, CCPA).]]></comment>
+
+                <field id="respect_opt_out" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Respect Newsletter Opt-Out</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Exclude customers who unsubscribed from newsletter. Recommended for email marketing compliance.]]></comment>
+                </field>
+
+                <field id="include_pii" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Include Personally Identifiable Information (PII)</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Include customer names, emails, and addresses. Disable for anonymized data exports.]]></comment>
+                </field>
+
+                <field id="anonymize_guest_emails" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Anonymize Guest Emails</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Hash guest customer emails for privacy protection.]]></comment>
+                    <depends>
+                        <field id="include_pii">0</field>
+                    </depends>
+                </field>
+
+                <field id="data_retention_days" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Data Retention Period (Days)</label>
+                    <comment><![CDATA[Exclude abandoned carts older than this period from API results (0 = no limit). Helps with GDPR compliance.]]></comment>
+                    <validate>validate-digits validate-zero-or-greater</validate>
+                </field>
+            </group>
+
+            <!-- Logging Group -->
+            <group id="logging" translate="label comment" type="text" sortOrder="50"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Logging</label>
+                <comment><![CDATA[Configure logging and debugging options.]]></comment>
+
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Enable Logging</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Enable module-specific logging to var/log/abandoned_cart.log.]]></comment>
+                </field>
+
+                <field id="log_level" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Log Level</label>
+                    <source_model>Magendoo\AbandonedCart\Model\Config\Source\LogLevel</source_model>
+                    <comment><![CDATA[Minimum log level to record (Debug logs all messages, Error logs only errors).]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="log_api_requests" translate="label comment" type="select" sortOrder="30"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Log API Requests</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Log all API requests with parameters and response times. Use for debugging only.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="log_slow_queries" translate="label comment" type="select" sortOrder="40"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Log Slow Queries</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Log database queries that exceed the threshold below.]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="slow_query_threshold_ms" translate="label comment" type="text" sortOrder="50"
+                       showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Slow Query Threshold (milliseconds)</label>
+                    <comment><![CDATA[Log queries taking longer than this threshold (default: 500ms).]]></comment>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="logging/enabled">1</field>
+                        <field id="log_slow_queries">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

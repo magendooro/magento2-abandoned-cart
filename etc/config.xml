@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magendoo. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <abandoned_cart>
+            <!-- API Settings -->
+            <api>
+                <enabled>0</enabled>
+                <default_page_size>50</default_page_size>
+                <max_page_size>100</max_page_size>
+                <enable_graphql>1</enable_graphql>
+                <enable_rest>1</enable_rest>
+            </api>
+
+            <!-- Abandonment Criteria -->
+            <criteria>
+                <threshold_hours>24</threshold_hours>
+                <include_guest_carts>0</include_guest_carts>
+                <min_cart_value>0</min_cart_value>
+                <max_cart_age_days>30</max_cart_age_days>
+            </criteria>
+
+            <!-- Performance & Caching -->
+            <performance>
+                <cache_enabled>1</cache_enabled>
+                <cache_lifetime>3600</cache_lifetime>
+                <metadata_cache_lifetime>7200</metadata_cache_lifetime>
+                <batch_load_enabled>1</batch_load_enabled>
+                <batch_size>100</batch_size>
+            </performance>
+
+            <!-- Privacy & Compliance -->
+            <privacy>
+                <respect_opt_out>1</respect_opt_out>
+                <include_pii>1</include_pii>
+                <anonymize_guest_emails>0</anonymize_guest_emails>
+                <data_retention_days>90</data_retention_days>
+            </privacy>
+
+            <!-- Logging -->
+            <logging>
+                <enabled>0</enabled>
+                <log_level>error</log_level>
+                <log_api_requests>0</log_api_requests>
+                <log_slow_queries>1</log_slow_queries>
+                <slow_query_threshold_ms>500</slow_query_threshold_ms>
+            </logging>
+        </abandoned_cart>
+    </default>
+</config>

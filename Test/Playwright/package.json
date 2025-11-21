@@ -1,0 +1,57 @@
+{
+  "name": "@magendoo/abandoned-cart-tests",
+  "version": "1.0.0",
+  "description": "Playwright test suite for Magendoo AbandonedCart module",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test tests/api",
+    "test:e2e": "playwright test tests/e2e",
+    "test:integration": "playwright test tests/integration",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "test:ui": "playwright test --ui",
+    "test:parallel": "playwright test --workers=4",
+    "test:sequential": "playwright test --workers=1",
+    "test:connectivity": "playwright test tests/diagnostic/connectivity-check.spec.ts --reporter=list",
+    "test:debug-api": "DEBUG=true playwright test tests/api --reporter=list --headed",
+    "test:verbose": "DEBUG=pw:api playwright test --reporter=list",
+    "test:with-diagnostics": "./test-with-diagnostics.sh",
+    "check:connectivity": "./check-magento-connectivity.sh",
+    "validate:config": "ts-node validate-config.ts",
+    "install:browsers": "playwright install",
+    "install:deps": "playwright install-deps",
+    "test:scenario": "./test-scenario.sh",
+    "test:interactive": "./test-interactive.sh",
+    "test:isolated": "playwright test tests/isolated/ --reporter=list",
+    "test:isolated:headed": "playwright test tests/isolated/ --reporter=list --headed",
+    "test:token": "playwright test tests/isolated/01-token-creation.spec.ts --reporter=list",
+    "test:token:debug": "playwright test tests/isolated/01-token-creation.spec.ts --reporter=list --headed --debug",
+    "test:token:curl": "./test-token-with-curl.sh",
+    "test:magento": "playwright test tests/isolated/02-magento-connectivity.spec.ts --reporter=list",
+    "test:abandoned-carts": "playwright test tests/isolated/03-abandoned-carts-endpoint.spec.ts --reporter=list",
+    "test:quote": "playwright test tests/isolated/04-quote-creation.spec.ts --reporter=list",
+    "test:admin-api": "playwright test tests/isolated/05-admin-api-access.spec.ts --reporter=list"
+  },
+  "keywords": [
+    "magento2",
+    "playwright",
+    "testing",
+    "abandoned-cart",
+    "e2e",
+    "api"
+  ],
+  "author": "Magendoo",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0",
+    "dotenv": "^16.3.1",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

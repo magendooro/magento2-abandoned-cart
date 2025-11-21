@@ -1,0 +1,54 @@
+{
+    "name": "magendoo/module-abandoned-cart",
+    "description": "Magento 2 module providing RESTful and GraphQL APIs for retrieving abandoned cart data. Designed for integration with external email marketing systems.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Magendoo",
+            "email": "info@magendoo.com"
+        }
+    ],
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0",
+        "magento/framework": "^103.0",
+        "magento/module-quote": "^101.2",
+        "magento/module-customer": "^103.0",
+        "magento/module-newsletter": "^100.4",
+        "magento/module-store": "^101.1",
+        "magento/module-backend": "^102.0",
+        "magento/module-sales": "^103.0",
+        "magento/module-catalog": "^104.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.5",
+        "phpstan/phpstan": "^1.10",
+        "magento/magento-coding-standard": "^33",
+        "squizlabs/php_codesniffer": "^3.7"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Magendoo\\AbandonedCart\\": ""
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Magendoo\\AbandonedCart\\Test\\": "Test/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "magento/composer-dependency-version-audit-plugin": true,
+            "magento/inventory-composer-installer": true,
+            "magento/magento-composer-installer": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

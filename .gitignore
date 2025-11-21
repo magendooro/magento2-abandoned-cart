@@ -1,0 +1,262 @@
+# Magendoo_AbandonedCart Module - .gitignore
+# Generated: 2025-01-21
+
+# ============================================
+# IDE and Editor Files
+# ============================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+*~
+.project
+.buildpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+.phpintel/
+nbproject/
+
+# ============================================
+# Claude Code
+# ============================================
+.claude/
+CLAUDE.md
+
+# ============================================
+# Operating System Files
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ============================================
+# Test Coverage and Results
+# ============================================
+
+# PHPUnit
+Test/Unit/.phpunit.cache/
+Test/Unit/.phpunit.result.cache
+Test/Unit/coverage/
+Test/Unit/build/
+Test/Integration/.phpunit.cache/
+Test/Integration/.phpunit.result.cache
+Test/Integration/coverage/
+Test/Integration/build/
+
+# Playwright
+Test/Playwright/node_modules/
+Test/Playwright/playwright-report/
+Test/Playwright/test-results/
+Test/Playwright/.playwright/
+Test/Playwright/playwright/.cache/
+
+# General test artifacts
+Test/**/coverage/
+Test/**/coverage.xml
+Test/**/coverage.html
+Test/**/coverage.json
+Test/**/clover.xml
+Test/**/junit.xml
+Test/**/*.log
+Test/**/allure-results/
+Test/**/allure-report/
+
+# API test outputs
+Test/Playwright/artifacts/
+Test/Playwright/screenshots/
+Test/Playwright/videos/
+Test/Playground/output/
+Test/Playground/results/
+
+# ============================================
+# Logs and Temporary Files
+# ============================================
+*.log
+*.log.*
+*.tmp
+*.temp
+*.cache
+logs/
+var/log/
+var/cache/
+var/tmp/
+
+# ============================================
+# Node.js (for any JS/TS tests)
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+.yarn/
+package-lock.json
+yarn.lock
+.pnpm-debug.log*
+.pnpm-store/
+
+# ============================================
+# Composer Dependencies (if tests have local deps)
+# ============================================
+vendor/
+composer.phar
+composer.lock
+
+# ============================================
+# Environment and Configuration
+# ============================================
+.env
+.env.*
+!.env.example
+*.local
+*_local.xml
+auth.json
+
+# ============================================
+# Generated Files
+# ============================================
+generated/
+var/generation/
+var/di/
+var/view_preprocessed/
+pub/static/
+var/page_cache/
+var/composer_home/
+
+# ============================================
+# Documentation Build Files
+# ============================================
+docs/_build/
+docs/.doctrees/
+
+# ============================================
+# Backup Files
+# ============================================
+*.bak
+*.backup
+*.old
+*.orig
+*~
+
+# ============================================
+# Security and Sensitive Data
+# ============================================
+*.pem
+*.key
+*.crt
+*.p12
+credentials.json
+secrets.json
+tokens.json
+
+# ============================================
+# Test Fixtures (keep templates, ignore generated)
+# ============================================
+Test/Fixtures/generated/
+Test/Fixtures/tmp/
+!Test/Fixtures/.gitkeep
+
+# ============================================
+# Magento Specific
+# ============================================
+var/
+pub/media/
+pub/static/
+
+# Keep important directories with .gitkeep
+!Test/Fixtures/.gitkeep
+!Test/Unit/.gitkeep
+!Test/Integration/.gitkeep
+!Test/Api/.gitkeep
+
+# ============================================
+# Code Review and Analysis Tools
+# ============================================
+.phpcs.cache
+.phpcs-cache
+.php_cs.cache
+.php-cs-fixer.cache
+.phpstan/
+.psalm/
+infection.log
+
+# ============================================
+# Performance and Profiling
+# ============================================
+*.cachegrind
+*.xhprof
+blackfire.yml
+.blackfire.yml
+
+# ============================================
+# Docker and Containerization
+# ============================================
+.docker/
+docker-compose.override.yml
+
+# ============================================
+# Build Artifacts
+# ============================================
+*.zip
+*.tar.gz
+*.tar
+*.rar
+*.7z
+dist/
+build/
+
+# ============================================
+# Miscellaneous
+# ============================================
+TODO.md
+NOTES.md
+.scratch/
+scratch/
+temp/
+
+# ============================================
+# Archive (Intermediate/Draft Documentation)
+# ============================================
+archive/
+ARCHIVE/
+
+# ============================================
+# IMPORTANT: Files to ALWAYS Track
+# ============================================
+# Keep all source code
+!*.php
+!*.xml
+!*.json
+!*.js
+!*.ts
+!*.sh
+!*.md
+
+# Keep test source files
+!Test/Unit/**/*.php
+!Test/Integration/**/*.php
+!Test/Api/**/*.php
+!Test/Playwright/**/*.spec.js
+!Test/Playwright/**/*.spec.ts
+!Test/Playwright/*.config.js
+!Test/Playwright/*.config.ts
+
+# Keep essential config
+!composer.json
+!phpunit.xml
+!phpunit.xml.dist
+!.env.example
+!Test/Playwright/package.json
+!Test/Playwright/playwright.config.ts
+
+# Keep documentation (except Claude-specific)
+!*.md
+CLAUDE.md
+!docs/**/*.md

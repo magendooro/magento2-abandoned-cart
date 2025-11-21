@@ -1,0 +1,58 @@
+[
+  {
+    "sku": "TEST-SIMPLE-001",
+    "name": "Test Simple Product",
+    "price": 10.00,
+    "type": "simple",
+    "description": "A simple test product for abandoned cart testing",
+    "weight": 1.0,
+    "status": 1,
+    "visibility": 4,
+    "tax_class_id": 2,
+    "stock_qty": 1000
+  },
+  {
+    "sku": "TEST-SIMPLE-002",
+    "name": "Test Simple Product 2",
+    "price": 25.00,
+    "type": "simple",
+    "description": "Second simple test product",
+    "weight": 1.5,
+    "status": 1,
+    "visibility": 4,
+    "tax_class_id": 2,
+    "stock_qty": 500
+  },
+  {
+    "sku": "TEST-VIRTUAL-001",
+    "name": "Test Virtual Product",
+    "price": 15.00,
+    "type": "virtual",
+    "description": "Virtual test product (no shipping required)",
+    "status": 1,
+    "visibility": 4,
+    "tax_class_id": 2,
+    "stock_qty": 10000
+  },
+  {
+    "sku": "TEST-CONFIG-001",
+    "name": "Test Configurable Product",
+    "price": 50.00,
+    "type": "configurable",
+    "description": "Configurable test product with size options",
+    "weight": 2.0,
+    "status": 1,
+    "visibility": 4,
+    "tax_class_id": 2
+  },
+  {
+    "sku": "TEST-BUNDLE-001",
+    "name": "Test Bundle Product",
+    "price": 100.00,
+    "type": "bundle",
+    "description": "Bundle test product with multiple options",
+    "status": 1,
+    "visibility": 4,
+    "tax_class_id": 2
+  }
+]

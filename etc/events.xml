@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magendoo. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+
+    <!-- ========================================
+         Cache Invalidation Events
+         ======================================== -->
+
+    <!--
+        Invalidate abandoned cart cache when quote is saved
+        Triggered after any quote modification (item added/removed, updated)
+    -->
+    <event name="sales_quote_save_after">
+        <observer name="abandoned_cart_invalidate_cache_on_quote_save"
+                  instance="Magendoo\AbandonedCart\Observer\InvalidateCacheObserver"/>
+    </event>
+
+    <!--
+        Invalidate abandoned cart cache when order is placed
+        Triggered after successful order placement (quote converted to order)
+    -->
+    <event name="sales_order_place_after">
+        <observer name="abandoned_cart_invalidate_cache_on_order_place"
+                  instance="Magendoo\AbandonedCart\Observer\InvalidateCacheObserver"/>
+    </event>
+
+    <!--
+        Invalidate opt-in status cache when newsletter subscription changes
+        Triggered after newsletter subscription is saved
+    -->
+    <event name="newsletter_subscriber_save_after">
+        <observer name="abandoned_cart_invalidate_optin_cache"
+                  instance="Magendoo\AbandonedCart\Observer\InvalidateOptInCacheObserver"/>
+    </event>
+
+    <!--
+        Invalidate customer activity cache when customer logs in
+        Triggered after successful customer login
+    -->
+    <event name="customer_login">
+        <observer name="abandoned_cart_invalidate_activity_cache_on_login"
+                  instance="Magendoo\AbandonedCart\Observer\InvalidateActivityCacheObserver"/>
+    </event>
+
+</config>

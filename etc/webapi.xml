@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magendoo. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+
+    <!-- ========================================
+         Abandoned Cart API Endpoints
+         ======================================== -->
+
+    <!-- GET /V1/abandoned-carts - Retrieve list of abandoned carts -->
+    <route url="/V1/abandoned-carts" method="GET">
+        <service class="Magendoo\AbandonedCart\Api\AbandonedCartRepositoryInterface"
+                 method="getList"/>
+        <resources>
+            <resource ref="Magendoo_AbandonedCart::view"/>
+        </resources>
+    </route>
+
+    <!-- GET /V1/abandoned-carts/:quoteId - Retrieve single abandoned cart by quote ID -->
+    <route url="/V1/abandoned-carts/:quoteId" method="GET">
+        <service class="Magendoo\AbandonedCart\Api\AbandonedCartRepositoryInterface"
+                 method="getByQuoteId"/>
+        <resources>
+            <resource ref="Magendoo_AbandonedCart::view"/>
+        </resources>
+    </route>
+
+</routes>

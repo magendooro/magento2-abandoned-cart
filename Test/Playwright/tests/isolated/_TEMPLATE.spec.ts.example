@@ -1,0 +1,129 @@
+import { test, expect } from '@playwright/test';
+
+/**
+ * Isolated Test: [SCENARIO NAME]
+ *
+ * Description: [What this tests in detail]
+ *
+ * Dependencies: [List any prerequisites, or "None" for true isolation]
+ *
+ * Run with: npx playwright test tests/isolated/[XX]-[name].spec.ts
+ *
+ * Example:
+ *   npx playwright test tests/isolated/06-example-scenario.spec.ts
+ *   npx playwright test tests/isolated/06-example-scenario.spec.ts --headed
+ *   npx playwright test tests/isolated/06-example-scenario.spec.ts --debug
+ */
+
+test.describe('Isolated: [SCENARIO NAME]', () => {
+  // Configuration from environment
+  const baseUrl = process.env.MAGENTO_BASE_URL || 'http://localhost:8081';
+  const username = process.env.MAGENTO_ADMIN_USERNAME || 'admin';
+  const password = process.env.MAGENTO_ADMIN_PASSWORD || 'admin123';
+
+  // Shared state (if needed)
+  let sharedData: any;
+
+  test.beforeAll(async () => {
+    console.log('\n📋 Setup: [SCENARIO NAME]');
+    console.log('================================');
+    console.log('Initializing test prerequisites...');
+    console.log('');
+
+    // Setup code here if needed
+    // For example: create tokens, setup test data, etc.
+
+    console.log('✅ Setup complete\n');
+  });
+
+  test.beforeEach(async () => {
+    // Runs before each test
+    console.log('\n🧪 Testing [TEST NAME]');
+    console.log('================================');
+  });
+
+  test('should [expected behavior]', async ({ request }) => {
+    // Arrange
+    console.log('Configuration:');
+    console.log(`  Base URL: ${baseUrl}`);
+    console.log(`  Username: ${username}`);
+    console.log('');
+
+    // Act
+    console.log('Executing test action...');
+
+    const startTime = Date.now();
+    const response = await request.get(`${baseUrl}/some/endpoint`);
+    const elapsed = Date.now() - startTime;
+
+    console.log(`Status: ${response.status()} ${response.statusText()}`);
+    console.log(`Response Time: ${elapsed}ms`);
+
+    const responseBody = await response.text();
+    console.log(`Response: ${responseBody.substring(0, 200)}...`);
+    console.log('');
+
+    // Assert
+    expect(response.status()).toBe(200);
+    expect(responseBody).toBeTruthy();
+
+    // Log success
+    console.log('✅ Test passed: [brief description of what passed]');
+  });
+
+  test('should handle error condition', async ({ request }) => {
+    console.log('Testing error handling...');
+    console.log('');
+
+    // Test error scenarios
+    const response = await request.get(`${baseUrl}/invalid/endpoint`);
+
+    console.log(`Status: ${response.status()}`);
+    console.log('');
+
+    expect(response.status()).toBeGreaterThanOrEqual(400);
+    console.log('✅ Error handling works correctly');
+  });
+
+  test('should validate response structure', async ({ request }) => {
+    console.log('Validating response structure...');
+    console.log('');
+
+    const response = await request.get(`${baseUrl}/some/endpoint`);
+
+    if (response.ok()) {
+      const data = await response.json();
+
+      // Validate structure
+      expect(data).toHaveProperty('expectedField');
+
+      console.log('Response structure:');
+      console.log(JSON.stringify(data, null, 2).substring(0, 500));
+      console.log('');
+      console.log('✅ Response structure is valid');
+    } else {
+      console.log(`⚠️  Endpoint returned ${response.status()}`);
+      // Optionally skip validation if endpoint not available
+    }
+  });
+
+  test.afterEach(async ({ }, testInfo) => {
+    // Runs after each test
+    if (testInfo.status === 'failed') {
+      console.log('\n❌ Test failed');
+      console.log('Check the error messages above for details');
+    }
+  });
+
+  test.afterAll(async () => {
+    // Cleanup
+    console.log('\n🧹 Cleanup');
+    console.log('================================');
+    console.log('Cleaning up test resources...');
+    console.log('');
+
+    // Cleanup code here if needed
+
+    console.log('✅ Cleanup complete\n');
+  });
+});
