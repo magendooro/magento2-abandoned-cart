@@ -199,7 +199,6 @@ export const TEST_CONFIG = {
 export const API_ENDPOINTS = {
   abandonedCarts: '/rest/V1/abandoned-carts',
   abandonedCartById: (id: number) => `/rest/V1/abandoned-carts/${id}`,
-  metadata: '/rest/V1/abandoned-carts/metadata',
   adminToken: '/rest/V1/integration/admin/token',
   customerToken: '/rest/V1/integration/customer/token',
   customers: '/rest/V1/customers',

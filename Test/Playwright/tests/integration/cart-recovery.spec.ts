@@ -201,31 +201,6 @@ test.describe('Cart Recovery', () => {
   /**
    * @tag @integration @recovery
    */
-  test('should update metadata after cart completion', async () => {
-    // Get initial metadata
-    const metadataBefore = await api.getMetadata();
-    const initialCount = metadataBefore.total_count;
-
-    const customerData = generateCustomer('registered');
-    const testCustomer = await authHelper.createTestCustomer(customerData);
-
-    // Create and abandon cart
-    await customerHelper.login(testCustomer.email, testCustomer.password);
-    await cartHelper.addProductToCart(TEST_PRODUCTS.simple.sku, 1);
-    await cartHelper.goToCheckout();
-    await cartHelper.abandonCart();
-    await page.waitForTimeout(WAIT_TIMES.abandonmentCheck);
-
-    // Metadata should reflect new cart
-    const metadataAfter = await api.getMetadata();
-
-    // Total count should have increased or stayed same
-    expect(metadataAfter.total_count).toBeGreaterThanOrEqual(initialCount);
-  });
-
-  /**
-   * @tag @integration @recovery
-   */
   test('should handle concurrent cart modifications', async () => {
     const customerData = generateCustomer('registered');
     const testCustomer = await authHelper.createTestCustomer(customerData);

@@ -100,18 +100,6 @@ export interface AbandonedCartSearchResults {
 }
 
 /**
- * Metadata interface for aggregate statistics
- */
-export interface Metadata {
-  total_count: number;
-  total_value: number;
-  avg_cart_value: number;
-  currency_code: string;
-  threshold_hours: number;
-  generated_at: string;
-}
-
-/**
  * Search criteria filter condition
  */
 export interface FilterCondition {

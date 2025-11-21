@@ -101,25 +101,6 @@ test.describe('Multi-Store Carts', () => {
   /**
    * @tag @integration @multistore
    */
-  test('should calculate metadata per store correctly', async () => {
-    const metadata = await api.getMetadata();
-
-    // Get carts for default store
-    const storeCarts = await api.getAbandonedCarts({
-      filters: [
-        { field: 'store_id', value: TEST_CONFIG.defaultStoreId, condition_type: 'eq' }
-      ],
-      pageSize: 100
-    });
-
-    // If metadata is store-specific, counts should match
-    // If global, metadata count >= store count
-    expect(metadata.total_count).toBeGreaterThanOrEqual(storeCarts.total_count);
-  });
-
-  /**
-   * @tag @integration @multistore
-   */
   test('should maintain quote uniqueness across stores', async () => {
     const result = await api.getAbandonedCarts({ pageSize: 100 });
 

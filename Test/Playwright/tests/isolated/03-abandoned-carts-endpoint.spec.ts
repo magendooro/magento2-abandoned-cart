@@ -143,36 +143,6 @@ test.describe('Isolated: Abandoned Carts Endpoint', () => {
     console.log(`✅ Endpoint correctly rejects invalid tokens`);
   });
 
-  test('should access metadata endpoint', async ({ request }) => {
-    console.log('\n🧪 Testing Metadata Endpoint');
-    console.log('=============================');
-    console.log(`URL: ${baseUrl}/rest/V1/abandoned-carts/metadata`);
-    console.log('');
-
-    const response = await request.get(`${baseUrl}/rest/V1/abandoned-carts/metadata`, {
-      headers: {
-        'Authorization': `Bearer ${adminToken}`,
-        'Content-Type': 'application/json'
-      }
-    });
-
-    console.log(`Status: ${response.status()}`);
-
-    if (response.ok()) {
-      const data = await response.json();
-      console.log(`Metadata:`, JSON.stringify(data, null, 2));
-      console.log('');
-      console.log(`✅ Metadata endpoint accessible`);
-      expect(response.status()).toBe(200);
-    } else {
-      const responseBody = await response.text();
-      console.log(`Response: ${responseBody.substring(0, 200)}`);
-      console.log('');
-      console.log(`⚠️  Metadata endpoint may not be implemented yet`);
-      // Don't fail - metadata might not be implemented
-    }
-  });
-
   test('should access single cart endpoint', async ({ request }) => {
     console.log('\n🧪 Testing Single Cart Endpoint');
     console.log('================================');

@@ -2,7 +2,6 @@ import { request, APIRequestContext } from '@playwright/test';
 import {
   AbandonedCart,
   AbandonedCartSearchResults,
-  Metadata,
   SearchCriteria,
   ApiError,
   TokenResponse
@@ -183,28 +182,6 @@ export class MagentoAPI {
       return await response.json() as AbandonedCart;
     } catch (error) {
       throw new Error(`Failed to get abandoned cart ${quoteId}: ${error instanceof Error ? error.message : String(error)}`);
-    }
-  }
-
-  /**
-   * Get metadata about abandoned carts
-   *
-   * @returns Promise resolving to metadata
-   * @throws Error if API request fails
-   */
-  async getMetadata(): Promise<Metadata> {
-    try {
-      const context = await this.getContext();
-      const response = await context.get('/rest/V1/abandoned-carts/metadata');
-
-      if (!response.ok()) {
-        const error = await response.json() as ApiError;
-        throw new Error(`API request failed: ${error.message || response.statusText()}`);
-      }
-
-      return await response.json() as Metadata;
-    } catch (error) {
-      throw new Error(`Failed to get metadata: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
 
