@@ -346,8 +346,7 @@ This module supports Claude Code integration:
 
 ## 📄 License
 
-Copyright © Magendoo. All rights reserved.
-See COPYING.txt for license details.
+MIT — see [LICENSE](LICENSE). Copyright © Magendoo Interactive SRL.
 
 ---
 

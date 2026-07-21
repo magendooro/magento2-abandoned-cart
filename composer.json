@@ -2,8 +2,8 @@
     "name": "magendoo/module-abandoned-cart",
     "description": "Magento 2 module providing RESTful and GraphQL APIs for retrieving abandoned cart data. Designed for integration with external email marketing systems.",
     "type": "magento2-module",
-    "version": "1.0.0",
     "license": "proprietary",
+    "version": "1.0.0",
     "authors": [
         {
             "name": "Magendoo",
